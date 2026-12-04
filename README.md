@@ -1,16 +1,6 @@
-from pathlib import Path
-import shutil, zipfile
 
-base = Path("/mnt/data/apple-store-readme")
-shots = base / "screenshots"
-shots.mkdir(parents=True, exist_ok=True)
 
-shutil.copy2("/mnt/data/image(20261204-201336).png", shots / "home-dark.png")
-shutil.copy2("/mnt/data/image(20261204-201407).png", shots / "home-light.png")
-
-readme = """<div align="center">
-
-# 🍎 Apple Store
+# Apple Store
 
 ### A Modern Apple-Inspired E-Commerce Website
 
@@ -139,15 +129,5 @@ This data is stored in the current browser and is not synchronized with a remote
 Made with ❤️ as a front-end graduation/course project.
 
 </div>
-"""
-
-(base / "README.md").write_text(readme, encoding="utf-8")
-
-zip_path = Path("/mnt/data/apple-store-readme-with-screenshots.zip")
-with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
-    for file in base.rglob("*"):
-        if file.is_file():
-            zf.write(file, file.relative_to(base.parent))
-
 print(f"Created: {base / 'README.md'}")
 print(f"Created: {zip_path}")
